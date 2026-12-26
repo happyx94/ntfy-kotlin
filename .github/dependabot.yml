@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      deps:
+        patterns: ["*"]
+    open-pull-requests-limit: 2
+    ignore:
+      # Kotlin 2.5 drops languageVersion 2.1, which keeps the kotlin-stdlib floor low for users.
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.5.0"]
+      # JUnit 6 needs a larger test setup change; held for now.
+      - dependency-name: "org.junit*"
+        update-types: ["version-update:semver-major"]
+      # Built against OkHttp 4 on purpose so apps on either 4 or 5 can use it.
+      - dependency-name: "com.squareup.okhttp3*"
+        update-types: ["version-update:semver-major"]
+      # Coroutines 1.11 needs kotlin-stdlib 2.2, above the 2.1 floor.
+      - dependency-name: "org.jetbrains.kotlinx:kotlinx-coroutines*"
+        versions: [">= 1.11.0"]

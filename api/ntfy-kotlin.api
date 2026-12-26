@@ -1,0 +1,347 @@
+public abstract class io/github/happyx94/ntfy/Action {
+	public fun equals (Ljava/lang/Object;)Z
+	public abstract fun getClear ()Z
+	public abstract fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Action$Broadcast : io/github/happyx94/ntfy/Action {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getClear ()Z
+	public final fun getExtras ()Ljava/util/Map;
+	public final fun getIntent ()Ljava/lang/String;
+	public fun getLabel ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Action$Copy : io/github/happyx94/ntfy/Action {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getClear ()Z
+	public fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Action$Http : io/github/happyx94/ntfy/Action {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBody ()Ljava/lang/String;
+	public fun getClear ()Z
+	public final fun getHeaders ()Ljava/util/Map;
+	public fun getLabel ()Ljava/lang/String;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Action$Other : io/github/happyx94/ntfy/Action {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public fun getClear ()Z
+	public final fun getFields ()Ljava/util/Map;
+	public fun getLabel ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Action$View : io/github/happyx94/ntfy/Action {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getClear ()Z
+	public fun getLabel ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Attachment {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpires ()Ljava/lang/Long;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSize ()Ljava/lang/Long;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/CredentialStrippingRedirectInterceptor : okhttp3/Interceptor {
+	public static final field CREDENTIAL_HEADERS Ljava/util/List;
+	public static final field Companion Lio/github/happyx94/ntfy/CredentialStrippingRedirectInterceptor$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Collection;)V
+	public fun <init> (Ljava/util/Collection;I)V
+	public synthetic fun <init> (Ljava/util/Collection;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxRedirects ()I
+	public final fun getSensitiveHeaders ()Ljava/util/List;
+	public fun intercept (Lokhttp3/Interceptor$Chain;)Lokhttp3/Response;
+}
+
+public final class io/github/happyx94/ntfy/CredentialStrippingRedirectInterceptor$Companion {
+}
+
+public final class io/github/happyx94/ntfy/Event {
+	public fun <init> (Ljava/lang/String;JLjava/lang/Long;Lio/github/happyx94/ntfy/EventType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/github/happyx94/ntfy/Priority;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/github/happyx94/ntfy/Attachment;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/List;
+	public final fun getAttachment ()Lio/github/happyx94/ntfy/Attachment;
+	public final fun getClick ()Ljava/lang/String;
+	public final fun getContentType ()Ljava/lang/String;
+	public final fun getEvent ()Lio/github/happyx94/ntfy/EventType;
+	public final fun getExpires ()Ljava/lang/Long;
+	public final fun getIcon ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPriority ()Lio/github/happyx94/ntfy/Priority;
+	public final fun getSequenceId ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTime ()J
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getTopic ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isMarkdown ()Z
+	public final fun isMessage ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/EventType {
+	public static final field Companion Lio/github/happyx94/ntfy/EventType$Companion;
+	public static final field KEEPALIVE Lio/github/happyx94/ntfy/EventType;
+	public static final field MESSAGE Lio/github/happyx94/ntfy/EventType;
+	public static final field MESSAGE_CLEAR Lio/github/happyx94/ntfy/EventType;
+	public static final field MESSAGE_DELETE Lio/github/happyx94/ntfy/EventType;
+	public static final field OPEN Lio/github/happyx94/ntfy/EventType;
+	public static final field POLL_REQUEST Lio/github/happyx94/ntfy/EventType;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static final fun of (Ljava/lang/String;)Lio/github/happyx94/ntfy/EventType;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/EventType$Companion {
+	public final fun of (Ljava/lang/String;)Lio/github/happyx94/ntfy/EventType;
+}
+
+public final class io/github/happyx94/ntfy/Filter {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPriorities ()Ljava/util/List;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Message {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/happyx94/ntfy/Priority;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/happyx94/ntfy/Priority;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/List;
+	public final fun getAttach ()Ljava/lang/String;
+	public final fun getCache ()Z
+	public final fun getCall ()Ljava/lang/String;
+	public final fun getClick ()Ljava/lang/String;
+	public final fun getDelay ()Ljava/lang/String;
+	public final fun getEmail ()Ljava/lang/String;
+	public final fun getFilename ()Ljava/lang/String;
+	public final fun getFirebase ()Z
+	public final fun getIcon ()Ljava/lang/String;
+	public final fun getMarkdown ()Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPriority ()Lio/github/happyx94/ntfy/Priority;
+	public final fun getSequenceId ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTimezone ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getTopic ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun setActions (Ljava/util/List;)V
+	public final fun setAttach (Ljava/lang/String;)V
+	public final fun setCache (Z)V
+	public final fun setCall (Ljava/lang/String;)V
+	public final fun setClick (Ljava/lang/String;)V
+	public final fun setDelay (Ljava/lang/String;)V
+	public final fun setEmail (Ljava/lang/String;)V
+	public final fun setFilename (Ljava/lang/String;)V
+	public final fun setFirebase (Z)V
+	public final fun setIcon (Ljava/lang/String;)V
+	public final fun setMarkdown (Z)V
+	public final fun setMessage (Ljava/lang/String;)V
+	public final fun setPriority (Lio/github/happyx94/ntfy/Priority;)V
+	public final fun setSequenceId (Ljava/lang/String;)V
+	public final fun setTags (Ljava/util/List;)V
+	public final fun setTimezone (Ljava/lang/String;)V
+	public final fun setTitle (Ljava/lang/String;)V
+	public final fun setTopic (Ljava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/NtfyClient : java/io/Closeable {
+	public static final field MAX_BODY J
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Lio/github/happyx94/ntfy/NtfyClient$Auth;)V
+	public fun <init> (Ljava/lang/String;Lio/github/happyx94/ntfy/NtfyClient$Auth;Ljava/util/Map;)V
+	public fun <init> (Ljava/lang/String;Lio/github/happyx94/ntfy/NtfyClient$Auth;Ljava/util/Map;Lokhttp3/OkHttpClient;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/happyx94/ntfy/NtfyClient$Auth;Ljava/util/Map;Lokhttp3/OkHttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close ()V
+	public final fun delete (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getAuth ()Lio/github/happyx94/ntfy/NtfyClient$Auth;
+	public final fun getBaseUrl ()Lokhttp3/HttpUrl;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun poll (Ljava/lang/String;Lio/github/happyx94/ntfy/Since;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun poll (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun poll (Ljava/util/List;Lio/github/happyx94/ntfy/Since;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun poll (Ljava/util/List;Lio/github/happyx94/ntfy/Since;ZLio/github/happyx94/ntfy/Filter;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun poll (Ljava/util/List;Lio/github/happyx94/ntfy/Since;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun poll (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun poll$default (Lio/github/happyx94/ntfy/NtfyClient;Ljava/lang/String;Lio/github/happyx94/ntfy/Since;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun poll$default (Lio/github/happyx94/ntfy/NtfyClient;Ljava/util/List;Lio/github/happyx94/ntfy/Since;ZLio/github/happyx94/ntfy/Filter;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun publish (Lio/github/happyx94/ntfy/Message;Lio/github/happyx94/ntfy/NtfyClient$PublishMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun publish (Lio/github/happyx94/ntfy/Message;Ljava/io/File;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun publish (Lio/github/happyx94/ntfy/Message;Ljava/io/File;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun publish (Lio/github/happyx94/ntfy/Message;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun publish (Lio/github/happyx94/ntfy/Message;[BLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun publish (Lio/github/happyx94/ntfy/Message;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun publish (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun publish$default (Lio/github/happyx94/ntfy/NtfyClient;Lio/github/happyx94/ntfy/Message;Lio/github/happyx94/ntfy/NtfyClient$PublishMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun publish$default (Lio/github/happyx94/ntfy/NtfyClient;Lio/github/happyx94/ntfy/Message;Ljava/io/File;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun publish$default (Lio/github/happyx94/ntfy/NtfyClient;Lio/github/happyx94/ntfy/Message;[BLjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun subscribe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public final fun subscribe (Ljava/lang/String;Lio/github/happyx94/ntfy/Since;)Lkotlinx/coroutines/flow/Flow;
+	public final fun subscribe (Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
+	public final fun subscribe (Ljava/util/List;Lio/github/happyx94/ntfy/Since;)Lkotlinx/coroutines/flow/Flow;
+	public final fun subscribe (Ljava/util/List;Lio/github/happyx94/ntfy/Since;Lio/github/happyx94/ntfy/Filter;)Lkotlinx/coroutines/flow/Flow;
+	public final fun subscribe (Ljava/util/List;Lio/github/happyx94/ntfy/Since;Lio/github/happyx94/ntfy/Filter;Lio/github/happyx94/ntfy/SubscribeOptions;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun subscribe$default (Lio/github/happyx94/ntfy/NtfyClient;Ljava/lang/String;Lio/github/happyx94/ntfy/Since;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun subscribe$default (Lio/github/happyx94/ntfy/NtfyClient;Ljava/util/List;Lio/github/happyx94/ntfy/Since;Lio/github/happyx94/ntfy/Filter;Lio/github/happyx94/ntfy/SubscribeOptions;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/github/happyx94/ntfy/NtfyClient$Auth {
+}
+
+public final class io/github/happyx94/ntfy/NtfyClient$Auth$Basic : io/github/happyx94/ntfy/NtfyClient$Auth {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/NtfyClient$Auth$None : io/github/happyx94/ntfy/NtfyClient$Auth {
+	public static final field INSTANCE Lio/github/happyx94/ntfy/NtfyClient$Auth$None;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/NtfyClient$Auth$Token : io/github/happyx94/ntfy/NtfyClient$Auth {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/NtfyClient$PublishMode : java/lang/Enum {
+	public static final field HEADERS Lio/github/happyx94/ntfy/NtfyClient$PublishMode;
+	public static final field JSON Lio/github/happyx94/ntfy/NtfyClient$PublishMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/happyx94/ntfy/NtfyClient$PublishMode;
+	public static fun values ()[Lio/github/happyx94/ntfy/NtfyClient$PublishMode;
+}
+
+public abstract class io/github/happyx94/ntfy/NtfyException : java/io/IOException {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/happyx94/ntfy/NtfyException$InvalidResponse : io/github/happyx94/ntfy/NtfyException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getReason ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/NtfyException$Server : io/github/happyx94/ntfy/NtfyException {
+	public fun <init> (ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getCode ()Ljava/lang/Integer;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getLink ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public final fun isTransient ()Z
+}
+
+public final class io/github/happyx94/ntfy/Priority : java/lang/Enum {
+	public static final field Companion Lio/github/happyx94/ntfy/Priority$Companion;
+	public static final field DEFAULT Lio/github/happyx94/ntfy/Priority;
+	public static final field HIGH Lio/github/happyx94/ntfy/Priority;
+	public static final field LOW Lio/github/happyx94/ntfy/Priority;
+	public static final field MAX Lio/github/happyx94/ntfy/Priority;
+	public static final field MIN Lio/github/happyx94/ntfy/Priority;
+	public static final field URGENT Lio/github/happyx94/ntfy/Priority;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()I
+	public static final fun of (I)Lio/github/happyx94/ntfy/Priority;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/happyx94/ntfy/Priority;
+	public static fun values ()[Lio/github/happyx94/ntfy/Priority;
+}
+
+public final class io/github/happyx94/ntfy/Priority$Companion {
+	public final fun of (I)Lio/github/happyx94/ntfy/Priority;
+}
+
+public abstract class io/github/happyx94/ntfy/Since {
+}
+
+public final class io/github/happyx94/ntfy/Since$All : io/github/happyx94/ntfy/Since {
+	public static final field INSTANCE Lio/github/happyx94/ntfy/Since$All;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Since$Duration : io/github/happyx94/ntfy/Since {
+	public fun <init> (J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSeconds ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Since$Id : io/github/happyx94/ntfy/Since {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Since$Latest : io/github/happyx94/ntfy/Since {
+	public static final field INSTANCE Lio/github/happyx94/ntfy/Since$Latest;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/Since$Time : io/github/happyx94/ntfy/Since {
+	public fun <init> (J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEpochSeconds ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/happyx94/ntfy/SubscribeOptions {
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public fun <init> (ZJ)V
+	public fun <init> (ZJJ)V
+	public fun <init> (ZJJJ)V
+	public fun <init> (ZJJJZ)V
+	public synthetic fun <init> (ZJJJZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getIdleTimeoutMillis ()J
+	public final fun getIncludeKeepalives ()Z
+	public final fun getInitialDelayMillis ()J
+	public final fun getMaxDelayMillis ()J
+	public final fun getReconnect ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
