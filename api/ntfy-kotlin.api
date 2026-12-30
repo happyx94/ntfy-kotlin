@@ -1,3 +1,18 @@
+public final class io/github/happyx94/ntfy/Account {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getTermsAccepted ()Ljava/lang/Long;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isAdmin ()Z
+	public final fun isAnonymous ()Z
+	public final fun mustAcceptTerms (Lio/github/happyx94/ntfy/ServerConfig;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract class io/github/happyx94/ntfy/Action {
 	public fun equals (Ljava/lang/Object;)Z
 	public abstract fun getClear ()Z
@@ -187,6 +202,8 @@ public final class io/github/happyx94/ntfy/NtfyClient : java/io/Closeable {
 	public fun <init> (Ljava/lang/String;Lio/github/happyx94/ntfy/NtfyClient$Auth;Ljava/util/Map;)V
 	public fun <init> (Ljava/lang/String;Lio/github/happyx94/ntfy/NtfyClient$Auth;Ljava/util/Map;Lokhttp3/OkHttpClient;)V
 	public synthetic fun <init> (Ljava/lang/String;Lio/github/happyx94/ntfy/NtfyClient$Auth;Ljava/util/Map;Lokhttp3/OkHttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun acceptTerms (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun account (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun clear (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun close ()V
 	public final fun delete (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -211,6 +228,7 @@ public final class io/github/happyx94/ntfy/NtfyClient : java/io/Closeable {
 	public static synthetic fun publish$default (Lio/github/happyx94/ntfy/NtfyClient;Lio/github/happyx94/ntfy/Message;Lio/github/happyx94/ntfy/NtfyClient$PublishMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun publish$default (Lio/github/happyx94/ntfy/NtfyClient;Lio/github/happyx94/ntfy/Message;Ljava/io/File;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun publish$default (Lio/github/happyx94/ntfy/NtfyClient;Lio/github/happyx94/ntfy/Message;[BLjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun serverConfig (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun subscribe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public final fun subscribe (Ljava/lang/String;Lio/github/happyx94/ntfy/Since;)Lkotlinx/coroutines/flow/Flow;
 	public final fun subscribe (Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
@@ -270,6 +288,7 @@ public final class io/github/happyx94/ntfy/NtfyException$Server : io/github/happ
 	public final fun getError ()Ljava/lang/String;
 	public final fun getLink ()Ljava/lang/String;
 	public final fun getStatus ()I
+	public final fun isTermsNotAccepted ()Z
 	public final fun isTransient ()Z
 }
 
@@ -290,6 +309,24 @@ public final class io/github/happyx94/ntfy/Priority : java/lang/Enum {
 
 public final class io/github/happyx94/ntfy/Priority$Companion {
 	public final fun of (I)Lio/github/happyx94/ntfy/Priority;
+}
+
+public final class io/github/happyx94/ntfy/ServerConfig {
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public fun <init> (ZZ)V
+	public fun <init> (ZZLjava/lang/String;)V
+	public fun <init> (ZZLjava/lang/String;Ljava/lang/Long;)V
+	public fun <init> (ZZLjava/lang/String;Ljava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (ZZLjava/lang/String;Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnableLogin ()Z
+	public final fun getEnableSignup ()Z
+	public final fun getTermsAcceptDeadline ()Ljava/lang/Long;
+	public final fun getTermsLastUpdated ()Ljava/lang/Long;
+	public final fun getTermsUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract class io/github/happyx94/ntfy/Since {

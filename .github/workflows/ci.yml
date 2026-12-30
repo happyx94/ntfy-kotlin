@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NTFY_VERSION: 2.39.0
+  NTFY_VERSION: 2.41.0
 
 jobs:
   build:
@@ -60,11 +60,13 @@ jobs:
             test -f "$f" || { echo "missing $f"; exit 1; }
             grep -q 'skipped="0" failures="0" errors="0"' "$f" || { head -n 3 "$f"; exit 1; }
           done
-          grep -q 'tests="9"' build/test-results/test/TEST-io.github.happyx94.ntfy.IntegrationTest.xml
+          grep -q 'tests="12"' build/test-results/test/TEST-io.github.happyx94.ntfy.IntegrationTest.xml
 
       - name: ntfy log
         if: always()
-        run: tail -n 100 "${NTFY_LOG:-/dev/null}" || true
+        run: |
+          tail -n 100 "${NTFY_LOG:-/dev/null}" || true
+          tail -n 50 "${NTFY_LATE_LOG:-/dev/null}" || true
 
       - name: Upload test reports
         if: failure()

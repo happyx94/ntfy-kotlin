@@ -198,4 +198,50 @@ class ModelTest {
         assertEquals("a%3Bb%2Bc%20d,e~", NtfyClient.encodeQueryValue("a;b+c d,e~"))
         assertEquals("%C3%A9", NtfyClient.encodeQueryValue("\u00e9"))
     }
+
+    @Test
+    fun serverConfigReadsTermsDates() {
+        @Suppress("UNCHECKED_CAST")
+        fun cfg(text: String) = ServerConfig.fromJson(Json.parse(text) as Map<String, Any?>)
+        val c = cfg("""{"enable_login":true,"terms_url":"https://example.com/terms","terms_last_updated":1798000000,"terms_accept_deadline":1799000000}""")
+        assertTrue(c.enableLogin)
+        assertFalse(c.enableSignup)
+        assertEquals("https://example.com/terms", c.termsUrl)
+        assertEquals(1_798_000_000L, c.termsLastUpdated)
+        assertEquals(1_799_000_000L, c.termsAcceptDeadline)
+        val unset = cfg("""{"terms_url":"","terms_last_updated":0,"terms_accept_deadline":0}""")
+        assertNull(unset.termsUrl)
+        assertNull(unset.termsLastUpdated)
+        assertNull(unset.termsAcceptDeadline)
+        assertEquals(ServerConfig(), cfg("{}"))
+    }
+
+    @Test
+    fun accountReadsTermsAccepted() {
+        @Suppress("UNCHECKED_CAST")
+        fun account(text: String) = Account.fromJson(Json.parse(text) as Map<String, Any?>)
+        assertEquals(Account("kim", "user", 1_798_000_100L), account("""{"username":"kim","role":"user","terms_accepted":1798000100}"""))
+        assertNull(account("""{"username":"kim","role":"user"}""").termsAccepted)
+        assertNull(account("""{"username":"kim","role":"user","terms_accepted":0}""").termsAccepted)
+        assertTrue(account("""{"username":"*","role":"anonymous"}""").isAnonymous)
+        assertThrows<NtfyException.InvalidResponse> { account("""{"role":"user"}""") }
+    }
+
+    @Test
+    fun mustAcceptTerms() {
+        val updated = 1_798_000_000L
+        val cfg = ServerConfig(termsUrl = "https://example.com/terms", termsLastUpdated = updated)
+        val noChange = ServerConfig(termsUrl = "https://example.com/terms")
+
+        val never = Account("kim", "user")
+        assertTrue(never.mustAcceptTerms(cfg))
+        assertFalse(never.mustAcceptTerms(noChange), "nothing to accept without terms_last_updated")
+        assertTrue(Account("kim", "user", updated - 1).mustAcceptTerms(cfg))
+        // The same second counts as not yet, since the server keeps finer times than it reports.
+        assertTrue(Account("kim", "user", updated).mustAcceptTerms(cfg))
+        assertFalse(Account("kim", "user", updated + 1).mustAcceptTerms(cfg))
+
+        assertFalse(Account("root", "admin").mustAcceptTerms(cfg), "admins are exempt")
+        assertFalse(Account("*", "anonymous").mustAcceptTerms(cfg))
+    }
 }

@@ -104,6 +104,22 @@ same host keeps them. You can pass your own `OkHttpClient` to share its connecti
 client builds a copy with the same redirect handling. `CredentialStrippingRedirectInterceptor` is public if you
 want it elsewhere.
 
+## Terms of service
+
+When a server sets or changes its terms (ntfy 2.41+), users who haven't accepted the current ones are asked to,
+and after the server's deadline their topic requests fail with code 40303 until they do:
+
+```kotlin
+val config = ntfy.serverConfig()
+if (ntfy.account().mustAcceptTerms(config)) {
+    // Show config.termsUrl; calling acceptTerms() is the acceptance.
+    ntfy.acceptTerms()
+}
+```
+
+`NtfyException.Server.isTermsNotAccepted` matches that error. A subscription ends on it instead of reconnecting,
+so start it again after `acceptTerms()`. Admins never have to accept.
+
 ## Errors
 
 Server errors throw `NtfyException.Server` with the HTTP status and ntfy's own error code, for example `40301` for

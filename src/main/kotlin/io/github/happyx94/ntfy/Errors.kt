@@ -21,6 +21,13 @@ public sealed class NtfyException(message: String) : IOException(message) {
     ) : NtfyException("ntfy server error $status${code?.let { " ($it)" } ?: ""}: $error") {
         /** Worth retrying later: request timeout (408), rate limited (429) or a server-side failure (5xx). */
         public val isTransient: Boolean get() = status == 408 || status == 429 || status >= 500
+
+        /**
+         * The user missed the deadline to accept the server's current terms of service (403, code 40303, ntfy
+         * 2.41+). Topic requests and subscriptions fail this way until [NtfyClient.acceptTerms] succeeds; [link] is
+         * the terms URL.
+         */
+        public val isTermsNotAccepted: Boolean get() = code == 40303
     }
 
     /** The server's answer couldn't be read as ntfy JSON. */

@@ -12,13 +12,16 @@ import okhttp3.Request
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import java.util.UUID
+import kotlin.math.abs
 
 /**
  * Runs against a real ntfy server when NTFY_URL is set (CI starts one with scripts/start_ntfy.sh). With
@@ -172,5 +175,90 @@ class IntegrationTest {
         ntfy.publish(Message(t, message = "later", delay = "1h"))
         assertEquals(0, ntfy.poll(t).size)
         assertEquals(listOf("later"), ntfy.poll(listOf(t), scheduled = true).map { it.message })
+    }
+
+    // The terms tests expect the servers start_ntfy.sh sets up, and two of them store an acceptance, so they pass
+    // once per server start.
+
+    @Test
+    fun configShowsTheTerms() = runBlocking {
+        assumeTerms()
+        val cfg = ntfy.serverConfig()
+        assertTrue(cfg.enableLogin)
+        assertEquals("https://example.com/terms", cfg.termsUrl)
+        // start_ntfy.sh sets 2026-01-01 and 2099-01-01 (UTC).
+        assertEquals(1_767_225_600L, cfg.termsLastUpdated)
+        assertEquals(4_070_908_800L, cfg.termsAcceptDeadline)
+        assertTrue(ntfy.account().isAnonymous)
+        assertFalse(ntfy.account().mustAcceptTerms(cfg))
+    }
+
+    @Test
+    fun acceptTermsAfterTheyChanged() = runBlocking {
+        assumeTerms()
+        val user = env("NTFY_TERMS_USER")
+        val cfg = ntfy.serverConfig()
+        NtfyClient(url, auth = NtfyClient.Auth.Basic(user, env("NTFY_TERMS_PASS"))).use { c ->
+            // Created on the command line, so the user never accepted anything. The deadline is far off, so
+            // topics still work.
+            var me = c.account()
+            assertEquals(user, me.username)
+            assertNull(me.termsAccepted)
+            assertTrue(me.mustAcceptTerms(cfg))
+            c.publish(topic(), "still allowed")
+
+            c.acceptTerms()
+            me = c.account()
+            val accepted = me.termsAccepted ?: error("termsAccepted not set")
+            assertTrue(abs(accepted - System.currentTimeMillis() / 1000) < 300, "accepted at $accepted")
+            assertFalse(me.mustAcceptTerms(cfg))
+            // Accepting again is fine.
+            c.acceptTerms()
+        }
+        val anon = assertThrows<NtfyException.Server> { runBlocking { ntfy.acceptTerms() } }
+        assertEquals(401, anon.status)
+    }
+
+    /** Against the second server from start_ntfy.sh, whose terms deadline has passed. */
+    @Test
+    fun lockedOutUntilTermsAccepted() = runBlocking {
+        val lateUrl = env("NTFY_LATE_URL")
+        if (env("NTFY_REQUIRED") == "1") check(lateUrl.isNotEmpty()) { "NTFY_LATE_URL must be set in CI" }
+        assumeTrue(lateUrl.isNotEmpty(), "NTFY_LATE_URL not set")
+        NtfyClient(lateUrl, auth = NtfyClient.Auth.Basic(env("NTFY_LATE_USER"), env("NTFY_LATE_PASS"))).use { late ->
+            val t = topic()
+            val cfg = late.serverConfig()
+            assertNotNull(cfg.termsAcceptDeadline)
+            assertTrue(late.account().mustAcceptTerms(cfg))
+            // Admins keep their access past the deadline.
+            NtfyClient(lateUrl, auth = NtfyClient.Auth.Basic(env("NTFY_LATE_ADMIN_USER"), env("NTFY_LATE_ADMIN_PASS"))).use {
+                assertFalse(it.account().mustAcceptTerms(cfg))
+                it.publish(t, "admin")
+            }
+
+            fun expectLocked(what: String, e: NtfyException.Server) {
+                assertTrue(e.isTermsNotAccepted, "$what: $e")
+                assertEquals(403, e.status, what)
+                assertEquals("https://example.com/terms", e.link, what)
+            }
+            expectLocked("publish", assertThrows { runBlocking { late.publish(t, "before") } })
+            expectLocked("poll", assertThrows { runBlocking { late.poll(t) } })
+            // A new subscription ends on the 403 instead of reconnecting. An open one that the server closes at the
+            // deadline gets the same 403 on its reconnect; that path takes server time and isn't tested here.
+            expectLocked(
+                "subscribe",
+                assertThrows { runBlocking { withTimeout(20_000) { late.subscribe(t).collect {} } } },
+            )
+
+            late.acceptTerms()
+            assertEquals("after", late.publish(t, "after").message)
+            assertFalse(late.account().mustAcceptTerms(cfg))
+        }
+    }
+
+    private fun assumeTerms() {
+        val user = env("NTFY_TERMS_USER")
+        if (env("NTFY_REQUIRED") == "1") check(user.isNotEmpty()) { "NTFY_TERMS_USER must be set in CI" }
+        assumeTrue(user.isNotEmpty(), "NTFY_TERMS_USER not set")
     }
 }

@@ -203,6 +203,42 @@ public class NtfyClient @JvmOverloads constructor(
         send(request("DELETE", listOf(topic, sequenceId)).build())
     }
 
+    // Account and terms
+
+    /**
+     * The server's login and terms settings (`GET /v1/config`). Doesn't need credentials.
+     */
+    public suspend fun serverConfig(): ServerConfig =
+        ServerConfig.fromJson(jsonObject(send(request("GET", listOf("v1", "config")).build()), "the server config"))
+
+    /** The logged-in user (`GET /v1/account`), or the anonymous user when the client has no credentials. */
+    public suspend fun account(): Account =
+        Account.fromJson(jsonObject(send(request("GET", listOf("v1", "account")).build()), "an account"))
+
+    /**
+     * Accept the server's current terms of service for the logged-in user (`POST /v1/account/terms`, ntfy 2.41+).
+     *
+     * A server that changed its terms ([ServerConfig.termsLastUpdated]) asks users to accept them again, and after
+     * [ServerConfig.termsAcceptDeadline] it refuses their topic requests with code 40303
+     * ([NtfyException.Server.isTermsNotAccepted]). Show the user [ServerConfig.termsUrl] first: calling this is the
+     * acceptance. Afterwards [Account.termsAccepted] is set and topics work again; start subscriptions anew, since
+     * the server ended them.
+     *
+     * ```kotlin
+     * val config = ntfy.serverConfig()
+     * if (ntfy.account().mustAcceptTerms(config)) {
+     *     // show config.termsUrl, then on "Accept":
+     *     ntfy.acceptTerms()
+     * }
+     * ```
+     *
+     * @throws NtfyException.Server with status 401 when not logged in, or 404 from a server without terms of service
+     *   (`terms-url` not set) or older than 2.41.
+     */
+    public suspend fun acceptTerms() {
+        send(request("POST", listOf("v1", "account", "terms"), body = ByteArray(0).toRequestBody()).build())
+    }
+
     // Reading
 
     /**
@@ -249,7 +285,8 @@ public class NtfyClient @JvmOverloads constructor(
      * }
      * ```
      *
-     * The flow fails with [NtfyException.Server] for errors that retrying won't fix (401, 403, 400), with
+     * The flow fails with [NtfyException.Server] for errors that retrying won't fix (401, 403, 400, including a
+     * missed terms deadline, see [NtfyException.Server.isTermsNotAccepted]), with
      * [NtfyException.InvalidResponse] if the server isn't sending an ntfy stream, and with an [IOException] for
      * TLS failures. Reading happens on `Dispatchers.IO`.
      *
@@ -316,12 +353,13 @@ public class NtfyClient @JvmOverloads constructor(
         return text
     }
 
-    private fun event(body: String): Event {
+    private fun event(body: String): Event = Event.fromJson(jsonObject(body, "a message object"))
+
+    private fun jsonObject(body: String, what: String): Map<String, Any?> {
         val v = runCatching { Json.parse(body) }.getOrNull()
         @Suppress("UNCHECKED_CAST")
-        val m = v as? Map<String, Any?>
-            ?: throw NtfyException.InvalidResponse("expected a message object, got ${body.length} characters")
-        return Event.fromJson(m)
+        return v as? Map<String, Any?>
+            ?: throw NtfyException.InvalidResponse("expected $what, got ${body.length} characters")
     }
 
     internal companion object {

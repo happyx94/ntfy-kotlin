@@ -223,4 +223,45 @@ class ClientTest {
         assertNull(r)
         assertTrue((System.nanoTime() - started) / 1_000_000 < 3_000)
     }
+
+    @Test
+    fun acceptTermsPostsWithNoBody() = runBlocking {
+        server.enqueue(ok("""{"success":true}"""))
+        ntfy.acceptTerms()
+        val r = server.takeRequest()
+        assertEquals("POST", r.method)
+        assertEquals("/v1/account/terms", r.path)
+        assertEquals("Bearer tk_secret", r.getHeader("Authorization"))
+        assertEquals(0L, r.bodySize)
+    }
+
+    @Test
+    fun serverConfigAndAccount() = runBlocking {
+        server.enqueue(ok("""{"enable_login":true,"terms_url":"https://example.com/terms","terms_last_updated":1798000000}"""))
+        server.enqueue(ok("""{"username":"kim","role":"user","terms_accepted":1798000100}"""))
+        val cfg = ntfy.serverConfig()
+        val me = ntfy.account()
+        assertEquals("/v1/config", server.takeRequest().path)
+        assertEquals("/v1/account", server.takeRequest().path)
+        assertEquals(1_798_000_000L, cfg.termsLastUpdated)
+        assertEquals(1_798_000_100L, me.termsAccepted)
+        assertFalse(me.mustAcceptTerms(cfg))
+
+        server.enqueue(ok("[]"))
+        assertThrows<NtfyException.InvalidResponse> { runBlocking { ntfy.account() } }
+        Unit
+    }
+
+    @Test
+    fun termsNotAcceptedError() = runBlocking {
+        val body = """{"code":40303,"http":403,"error":"forbidden: please accept the Terms of Service in the web app, or via POST /v1/account/terms, to continue using the service","link":"https://example.com/terms"}"""
+        server.enqueue(MockResponse().setResponseCode(403).setBody(body))
+        val e = assertThrows<NtfyException.Server> { runBlocking { ntfy.publish("t", "hi") } }
+        assertTrue(e.isTermsNotAccepted)
+        assertEquals(40303, e.code)
+        assertFalse(e.isTransient)
+        assertEquals("https://example.com/terms", e.link)
+        assertFalse(NtfyException.Server(403, 40301, "forbidden", null).isTermsNotAccepted)
+        assertFalse(NtfyException.Server(403, null, "forbidden", null).isTermsNotAccepted)
+    }
 }
