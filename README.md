@@ -16,6 +16,9 @@ dependencies {
 }
 ```
 
+0.1.0 isn't on Maven Central yet. Until it is, clone this repo, run `./gradlew publishToMavenLocal -PVERSION_NAME=0.1.0`
+and add `mavenLocal()` to your repositories.
+
 It depends on OkHttp 4.12 (works with OkHttp 5 too) and kotlinx-coroutines 1.10, and needs kotlin-stdlib 2.1 or
 newer. No `java.time`, so it's fine on older Android versions without desugaring.
 
